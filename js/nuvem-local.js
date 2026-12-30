@@ -226,9 +226,10 @@ window.fetch = async function (entrada, init) {
   let dados;
   try { dados = await responde(nome, corpo); }
   catch (e) { dados = { erro: e?.message || 'O servidor local falhou.' }; }
+  // o cliente só mostra a mensagem de erro quando a resposta vem 200 com {erro}
   const erro = dados && dados.erro;
   return new Response(JSON.stringify(dados === undefined ? null : dados), {
-    status: erro ? 400 : 200,
+    status: erro && dados.code === 'SE001' ? 400 : 200,
     headers: { 'content-type': 'application/json' },
   });
 };
