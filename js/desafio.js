@@ -13,7 +13,7 @@ import { NIVEIS, PROVAS, TIPOS, monta, confere, maximo, prova, codigo, lerCodigo
 export function initDesafio({ h, $, ls, toast, dialog, shut, clock, DB, conta, ficha }) {
   const root = $('#v-desafio'), capa = h('div', {}); const vr = criaVar({ h, clock, toast, voltar: () => { location.hash = 'desafio'; }, tempo: t => tempo(t) }); root.append(capa, vr.el);
   // `nv`: nível escolhido (1 ou 2). `vs`: o que o servidor contou de cada prova desta semana. `sem`: a prova que está na tela, desta semana ou de outra.
-  let nv = ls.get('desafio.nivel') === 2 ? 2 : 1, vs = {}, aba = 'semana', sem = null, erro = '', pedindo = {}, camp = [], arena = null, treino = ls.get('desafio.treino'), criando = false, visivel = false, rkm = ls.get('desafio.ranking') === 'e' ? 'e' : 'i';
+  let nv = ls.get('desafio.nivel') === 2 ? 2 : 1, vs = {}, aba = 'livre', sem = null, erro = '', pedindo = {}, camp = [], arena = null, treino = ls.get('desafio.treino'), criando = false, visivel = false, rkm = ls.get('desafio.ranking') === 'e' ? 'e' : 'i';
   const http = async (rota, corpo) => {
     let r; try { r = await fetch(DB.url + rota, { method: 'POST', headers: { apikey: DB.key, 'content-type': 'application/json' }, body: JSON.stringify(corpo) }); } catch { throw new Error('Sem conexão com o desafio. Confira a internet e tente de novo.'); }
     const j = await r.json().catch(() => undefined); if (r.ok && j !== undefined) return j; throw Object.assign(new Error(j?.erro || (j?.code === 'P0001' ? j.message : 'O desafio não respondeu. Tente de novo em instantes.')), { codigo: j?.code });
@@ -142,7 +142,7 @@ export function initDesafio({ h, $, ls, toast, dialog, shut, clock, DB, conta, f
   const copia = async () => { const u = base() + '?a=' + codigo(treino.semente, treino.nivel); try { await navigator.clipboard.writeText(u); toast('Link copiado. Quem abrir recebe esta mesma pista.'); } catch { dialog(h('div', { class: 'f' }, h('h2', {}, 'Link da arena'), h('input', { type: 'text', value: u, readonly: true }), h('div', { class: 'acts' }, h('button', { onclick: shut }, 'Fechar')))); } };
   function pinta() {
     const dois = (Object.values(vs)[0] || sem)?.provas.length === 2;
-    capa.replaceChildren(h('div', { class: 'seg abas', role: 'group', 'aria-label': 'Tipo de desafio' }, [...(dois ? [[1, 'Nível 1'], [2, 'Nível 2']] : [['semana', 'Desafio da semana']]), ['livre', 'Treino livre']].map(([k, n]) => h('button', { 'aria-pressed': (aba === 'livre' ? k === 'livre' : k === 'semana' || k === nv) + '', onclick: () => { if (k > 0) return nivel(k); aba = k; pinta(); } }, n))), ...(aba === 'semana' ? semana() : livre()).filter(Boolean));
+    capa.replaceChildren(h('div', { class: 'seg abas', role: 'group', 'aria-label': 'Tipo de desafio' }, [].map(([k, n]) => h('button', { 'aria-pressed': (aba === 'livre' ? k === 'livre' : k === 'semana' || k === nv) + '', onclick: () => { if (k > 0) return nivel(k); aba = k; pinta(); } }, n))), ...(aba === 'semana' ? semana() : livre()).filter(Boolean));
   }
   // O nível 2 tem oficina e programa próprios: a garra é outra e o mesmo robô não serve para os dois.
   let lab = null; const labs = {};
