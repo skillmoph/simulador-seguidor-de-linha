@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roboline: monte, programe e teste seu seguidor de linha</title>
+<meta name="description" content="Monte a pista e o robô, programe em blocos ou código, treine para a prova teórica da OBR e dispute o Desafio da semana. Grátis, no celular e no computador.">
+<link rel="canonical" href="https://www.roboline.com.br/">
+<meta name="theme-color" content="#0b0c0e">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Roboline"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://www.roboline.com.br/">
+<meta property="og:title" content="Roboline: monte, programe e teste seu seguidor de linha"><meta property="og:description" content="Monte a pista e o robô, programe em blocos ou código e dispute o Desafio da semana. Grátis, no celular e no computador.">
+<meta property="og:image" content="https://www.roboline.com.br/capa.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Um robô diante do obstáculo numa pista do Roboline"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23ff5b14'/><path d='M23 11V38Q23 47 32 47H51' fill='none' stroke='%23111315' stroke-width='10.5'/></svg>">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="preload" href="fonts/onest-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/oficina.css"><link rel="stylesheet" href="css/sala.css"><link rel="stylesheet" href="css/equipe.css"><link rel="stylesheet" href="css/criar.css"><link rel="stylesheet" href="css/conta.css"></head><body>
+<a class="pula" href="#conteudo">Ir para o conteúdo</a>
+<header class="top"><div class="marca"><a class="brand" href="#montar" aria-label="Roboline"><span>robo</span><svg viewBox="0 0 54 100" aria-hidden="true"><path d="M11 0V70Q11 89 30 89H54"/></svg><b>ine</b></a><a class="by" href="https://www.instagram.com/heiderprof/" target="_blank" rel="noopener" aria-label="Instagram do professor Heider, @heiderprof (abre em outra aba)">by @heiderprof</a></div><button class="menub" id="menub" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Principal"><a class="nq" id="quemm" href="#conta">Entrar</a><a href="#montar">Montar pista</a><a href="#programar">Programar</a><a href="#equipe">Equipe</a><a href="#desafio">Desafio</a><a href="#teorica">Teórica</a><a href="#pontuar">Pontuar</a><a href="#galeria">Galeria</a><a href="#regras">Regras</a><a class="nv" href="#passos">Primeiros passos</a></nav><a class="quem" id="quem" href="#conta">Entrar</a></header>
+<main id="conteudo">
+<section id="v-montar" class="view build">
+  <h1 class="so">Montar a pista</h1>
+  <div class="cena" id="cena" tabindex="0" role="application" aria-label="Pista. Use as setas para mover, Enter para colocar, R para girar e Delete para apagar."><canvas id="board" hidden></canvas></div>
+  <div class="acoes" id="acoes"><button class="estado" id="status" aria-live="polite"></button>
+    <details class="mais" id="mais"><summary>Mais</summary><div class="mais-l">
+      <button id="publish">Publicar na galeria</button><button id="toscore">Pontuar esta pista</button><button id="save">Salvar em Minhas pistas</button><button id="mine">Minhas pistas</button><button id="png">Baixar imagem</button><button id="new">Nova pista</button>
+      <label class="size">Grade <select id="cols" aria-label="Colunas"></select> × <select id="rows" aria-label="Linhas"></select></label>
+      <button id="run2">Simular com o robô de demonstração</button><button id="ajusta">Ajustar o robô de demonstração</button><button id="leve">Usar modo leve, sem 3D</button></div></details>
+    <button id="run" title="Um robô de demonstração anda na pista">Simular</button><button class="go" id="treina">Treinar<span class="lgo"> com meu robô</span></button></div>
+  <div class="robar" id="robar" hidden></div>
+  <div class="eqm" id="eqm" hidden></div>
+  <div class="seg niveis" id="niveis" role="group" aria-label="Andar em que você está colocando" hidden><button data-n="0" aria-pressed="true"><span class="lgo">Andar de </span>baixo</button><button data-n="1" aria-pressed="false"><span class="lgo">Andar de </span>cima</button></div>
+  <div class="regra" id="regra"></div>
+  <div class="avisoc" id="avisoc" role="status" hidden></div>
+  <div class="ctx" id="sel" role="group" aria-label="Ladrilho selecionado"></div>
+  <aside class="hud" id="live" aria-label="Rodada" hidden></aside>
+  <div class="simbar" id="simbar" hidden><button class="go" id="pausa">Pausar</button><button id="reset">Parar</button><select id="speed" aria-label="Velocidade da simulação"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option></select><button id="camera">Câmera</button></div>
+  <section class="dock" id="dock" aria-label="Ladrilhos"><div class="dock-h"><div class="chips" id="groups" role="tablist" aria-label="Tipos de ladrilho"></div>
+    <div class="tools" id="tools"><button data-a="select" aria-pressed="false">Selecionar</button><button data-a="erase" aria-pressed="false">Apagar</button><button data-a="undo">Desfazer</button><button data-a="redo">Refazer</button><button data-a="cima" aria-pressed="false">Ver de cima</button></div></div>
+    <div class="tiles" id="tiles"></div></section>
+</section>
+<section id="v-programar" class="view lab" hidden></section>
+<section id="v-passos" class="view" hidden></section>
+<section id="v-painel" class="view" hidden></section>
+<section id="v-conta" class="view des" hidden></section>
+<section id="v-equipe" class="view des eqv" hidden></section>
+<section id="v-desafio" class="view des" hidden></section>
+<section id="v-teorica" class="view des teo" hidden></section>
+<section id="v-pontuar" class="view score" hidden></section>
+<section id="v-galeria" class="view gal" hidden><h1>Galeria</h1><div class="ghead"><div class="seg" id="gkind"><button data-k="pista" aria-pressed="true">Pistas</button><button data-k="robo" aria-pressed="false">Robôs</button><button data-k="ladrilho" aria-pressed="false">Ladrilhos</button></div><form id="gsearch"><input type="search" id="gq" placeholder="Buscar por nome ou equipe" aria-label="Buscar"><button>Buscar</button></form></div><div id="glist" class="cards"></div><p id="gmsg" class="empty" aria-live="polite"></p><button id="gmore" hidden>Ver mais</button></section>
+<section id="v-regras" class="view rules" hidden></section>
+</main>
+<footer class="pe" id="pe"><p>Feito pelo professor Heider. Achou um erro ou tem uma ideia?</p><a href="https://www.instagram.com/heiderprof/" target="_blank" rel="noopener">Fale comigo no Instagram: @heiderprof</a></footer>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script type="module" src="js/app.js"></script></body></html>
