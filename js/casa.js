@@ -1,6 +1,6 @@
 // A mudança de lineobr.netlify.app para www.roboline.com.br. O navegador separa o que cada endereço guarda, então os projetos
 // viajam na mesma aba, depois do "#" da barra de endereço, que não vai para nenhum servidor. Só entra o que a pessoa pediu para trazer.
-const C = globalThis.__casas || { novas: ['https://www.roboline.com.br', 'https://roboline.com.br'], velha: 'https://lineobr.netlify.app' }, TAM = C.tam || 4e5, PRE = 'obr.';
+const C = globalThis.__casas || { novas: [], velha: '' }, TAM = C.tam || 4e5, PRE = 'obr.';
 export const nova = C.novas.includes(location.origin), velha = location.origin === C.velha;
 const FORA = /^(painel|uso\.dia|boas|vista|mudou|adiou|trazer|trouxe|ficha\..*)$/, CHAVE = /^[a-z][\w.-]{0,60}$/i, CRUA = new Set(['som', 'sokit', 'guia']);
 const le = k => { try { return localStorage.getItem(PRE + k); } catch { return null; } }, poe = (k, v) => { try { v == null ? localStorage.removeItem(PRE + k) : localStorage.setItem(PRE + k, v); return true; } catch { return false; } };
@@ -67,9 +67,9 @@ export function initCasa({ h, $, toast, dialog, shut, exemplo }) {
   }
   if (velha && !saindo) viva().then(o => {
     if (!o) return; const tem = junta({}, foto, exemplo).algo; if (!tem || le('mudou')) return location.replace(o + location.pathname + (Q || /=/.test(H) ? Q + H : location.hash)); // com o convite que veio no link
-    const pe = $('#pe'), ir = () => { location.href = o + '/#mudanca'; }; pe?.append(h('button', { class: 'pe-m', type: 'button', onclick: ir }, 'O Line agora é Roboline: levar meus projetos'));
+    const pe = $('#pe'), ir = () => { location.href = o + '/#mudanca'; }; pe?.append(h('button', { class: 'pe-m', type: 'button', onclick: ir }, 'O Line agora é Simulador: levar meus projetos'));
     if (Q || /=/.test(H) || Date.now() - (+le('adiou') || 0) < 2e7 || $('#dlg').open) return; // com convite ou prova aberta, o aviso espera
-    dialog(h('div', { class: 'f' }, h('h2', {}, 'O Line agora é Roboline'), h('p', {}, 'O site mudou para ', h('b', {}, 'roboline.com.br'), '. É o mesmo simulador, com tudo o que você já usa. Seus robôs, programas, pistas e equipes vão junto.'), h('div', { class: 'acts' }, h('button', { onclick: () => { poe('adiou', String(Date.now())); shut(); } }, 'Agora não'), h('button', { class: 'go', onclick: ir }, 'Levar tudo para lá'))));
+    dialog(h('div', { class: 'f' }, h('h2', {}, 'O Line agora é Simulador'), h('p', {}, 'O site mudou para ', h('b', {}, 'roboline.com.br'), '. É o mesmo simulador, com tudo o que você já usa. Seus robôs, programas, pistas e equipes vão junto.'), h('div', { class: 'acts' }, h('button', { onclick: () => { poe('adiou', String(Date.now())); shut(); } }, 'Agora não'), h('button', { class: 'go', onclick: ir }, 'Levar tudo para lá'))));
   });
   return { botao, trazer };
 }

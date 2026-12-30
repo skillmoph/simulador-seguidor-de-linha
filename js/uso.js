@@ -1,4 +1,4 @@
-// Contagem anônima: quantas vezes cada parte do Roboline foi usada no dia. Vai só o nome da parte e um número.
+// Contagem anônima: quantas vezes cada parte do simulador foi usada no dia. Vai só o nome da parte e um número.
 // Não vai quem é, nem o aparelho, nem o que a pessoa montou. Quem liga “não me rastreie” no navegador fica de fora.
 export function criaUso({ DB, ls }) {
   const quieto = navigator.globalPrivacyControl || navigator.doNotTrack === '1'; let conta = {}, parou = quieto || !DB?.url;

@@ -1,4 +1,4 @@
-// Painel do professor Heider: denúncias e números de uso. Só abre com o link que o próprio banco cria.
+// Painel do responsável: denúncias e números de uso. Só abre com o link que o próprio banco cria.
 const NOMES = {
   'gente.dia': 'Aparelhos no dia', 'gente.nova': 'Primeira visita', 'gente.celular': 'No celular', 'gente.computador': 'No computador',
   'tela.montar': 'Montar pista', 'tela.programar': 'Programar', 'tela.equipe': 'Equipe', 'tela.desafio': 'Desafio', 'tela.teorica': 'Teórica', 'tela.pontuar': 'Pontuar', 'tela.galeria': 'Galeria', 'tela.regras': 'Regras', 'tela.passos': 'Primeiros passos', 'tela.pecas': 'Criar peças', 'tela.conta': 'Conta e perfil', 'equipe.sala': 'Salas de equipe abertas',

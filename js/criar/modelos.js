@@ -27,12 +27,12 @@ const mm = 'mm';
 /** Guias passo a passo. m: controles [chave, nome, menor, maior, passo, unidade], op: escolhas [chave, nome, [[valor, texto]]], ch: caixinhas [chave, nome]. */
 export const GUIAS = {
   garra: { monta: garra, ini: { vit: 44, alt: 40, par: 4, z: 16, jan: 3, larg: 12, ponta: 1 }, passos: [
-    { t: 'O que ela vai pegar?', d: 'A vítima da OBR tem de 4 a 5 cm. O Roboline deixa 4 mm de folga em volta dela, para entrar sem raspar.', m: [['vit', 'Tamanho da vítima', 30, 60, 1, mm]], bola: 1 },
+    { t: 'O que ela vai pegar?', d: 'A vítima da OBR tem de 4 a 5 cm. O simulador deixa 4 mm de folga em volta dela, para entrar sem raspar.', m: [['vit', 'Tamanho da vítima', 30, 60, 1, mm]], bola: 1 },
     { t: 'Altura e parede', d: 'Mais alta, segura melhor a bola. Parede grossa não quebra, mas pesa e pede mais força do motor.', m: [['alt', 'Altura do dedo', 20, 70, 1, mm], ['par', 'Grossura da parede', 2, 8, .5, mm]] },
     { t: 'Os dentes', d: 'Um dedo puxa o outro pelos dentes, como nas engrenagens do kit. Com 16 dentes, os dois eixos ficam a 2 furos. Com 24, a 3 furos, e o encaixe fica mais firme.', op: [['z', 'Dentes', [[16, '16'], [24, '24'], [32, '32']]]] },
     { t: 'Abra as janelas', d: 'O que está listrado é furo: onde ele passa, o plástico some. As janelas tiram peso da ponta, onde cada grama custa mais força.', m: [['jan', 'Janelas', 0, 4, 1, ''], ['larg', 'Largura de cada uma', 6, 20, 1, mm]] },
     { t: 'A ponta', d: 'Uma ponta virada para dentro não deixa a bola escapar quando o robô anda.', ch: [['ponta', 'Ponta virada para dentro']] },
-    { t: 'Pronta para usar', d: 'Salve a garra. O Roboline cria este dedo e o espelho dele: um vai no eixo do motor e o outro num eixo solto, ao lado.', fim: 1 } ] },
+    { t: 'Pronta para usar', d: 'Salve a garra. O simulador cria este dedo e o espelho dele: um vai no eixo do motor e o outro num eixo solto, ao lado.', fim: 1 } ] },
   chassi: { monta: chassi, ini: { L: 160, W: 96, H: 8, fo: 'bico', roda: 0, rx: 0, rc: 64, rp: 12, jan: 1, jx: -24, jl: 32, jw: 24, gr: 16 }, ard: { H: 4 }, passos: [
     { t: 'O tamanho', d: 'O robô precisa passar em portas de 25 cm e fazer curvas fechadas. Menor vira mais fácil; maior carrega mais coisa.', m: [['L', 'Comprimento', 80, 200, 8, mm], ['W', 'Largura', 48, 160, 8, mm], ['H', 'Grossura', 3, 10, 1, mm]] },
     { t: 'O contorno', d: 'Cantos cortados na frente não batem no obstáculo quando o robô vira.', op: [['fo', 'Frente', [['bico', 'Cortada'], ['redondo', 'Redonda'], ['reto', 'Reta']]]] },

@@ -4,7 +4,7 @@ const KEY = 'obr.con', ler = () => { try { return new Set((sessionStorage.getIte
 const guarda = () => { try { sessionStorage.setItem(KEY, [...liga].join()); } catch { } };
 export const conectado = k => liga.has(k), desconecta = k => { liga.delete(k); guarda(); };
 export const NOMEC = { spike: 'hub', ev3: 'bloco EV3', ard: 'Arduino' };
-const T = { spike: { t: 'Conectar o hub', b: 'Procurando hubs por Bluetooth', n: 'Hub do Roboline', d: 'SPIKE Prime, bateria em 87%', p: ['Aperte o botão do hub até a luz acender.', 'Deixe o Bluetooth do computador ou do celular ligado.'] }, ev3: { t: 'Conectar o EV3', b: 'Procurando blocos pelo cabo USB e pelo Bluetooth', n: 'EV3 do Roboline', d: 'Cartão com MicroPython, bateria em 7,9 V', p: ['Ligue o bloco pelo botão do meio.', 'Coloque o cartão com o MicroPython antes de ligar.'] } };
+const T = { spike: { t: 'Conectar o hub', b: 'Procurando hubs por Bluetooth', n: 'Hub do simulador', d: 'SPIKE Prime, bateria em 87%', p: ['Aperte o botão do hub até a luz acender.', 'Deixe o Bluetooth do computador ou do celular ligado.'] }, ev3: { t: 'Conectar o EV3', b: 'Procurando blocos pelo cabo USB e pelo Bluetooth', n: 'EV3 do simulador', d: 'Cartão com MicroPython, bateria em 7,9 V', p: ['Ligue o bloco pelo botão do meio.', 'Coloque o cartão com o MicroPython antes de ligar.'] } };
 const espera = ms => new Promise(ok => setTimeout(ok, ms));
 /** Abre a tela de conexão. Devolve true quando conecta e false se a pessoa fechar. */
 export function conectar(k, { h, dialog, shut }) {

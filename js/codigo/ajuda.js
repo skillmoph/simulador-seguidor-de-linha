@@ -16,7 +16,7 @@ export const COMANDOS = {
     ['Sensores', [['color_sensor.reflection(port.C)', 'Luz refletida, de 0 (preto) a 100 (branco).'], ['color_sensor.color(port.C) == color.BLACK', 'Compara a cor que o sensor vê.'], ['distance_sensor.distance(port.F)', 'Distância em milímetros. Dá -1 quando não há nada.'], ['force_sensor.pressed(port.F)', 'True quando o sensor de força está apertado.'], ['-motion_sensor.tilt_angles()[0] / 10', 'Quanto o robô girou, em graus. Positivo é para a direita.'], ['motion_sensor.reset_yaw(0)', 'Zera o ângulo do giroscópio.']]],
     ['Esperar e repetir', [['await runloop.sleep_ms(500)', 'Espera meio segundo.'], ['await runloop.until(lambda: color_sensor.color(port.C) == color.BLACK)', 'Espera até a condição acontecer.'], ['while True:\n    await runloop.sleep_ms(1)', 'Repete para sempre.'], ['if color_sensor.reflection(port.C) < 50:\n    pass\nelse:\n    pass', 'Escolhe um caminho.']]],
     ['Hub', [["light_matrix.show_image(light_matrix.IMAGE_HAPPY)", 'Mostra um desenho na matriz de luz.'], ["await light_matrix.write('Oi')", 'Passa um texto na matriz.'], ['await sound.beep(440, 200)', 'Toca um bipe: frequência e duração.'], ['print(color_sensor.reflection(port.C))', 'Mostra um valor no console.']]],
-    ['Outro bloco', [['import outro_bloco', 'Mensagens entre os dois hubs. É um módulo do Roboline: no robô de verdade, use hub.ble do Pybricks.'], ['outro_bloco.enviar("garra", 1)', 'Manda um número para o outro hub, com um nome.'], ['await outro_bloco.espera("feito")', 'Espera chegar uma mensagem nova com esse nome.'], ['outro_bloco.valor("cor")', 'O último número que chegou. Começa em 0.'], ['outro_bloco.nova("garra")', 'True se chegou mensagem nova.']]],
+    ['Outro bloco', [['import outro_bloco', 'Mensagens entre os dois hubs. É um módulo do simulador: no robô de verdade, use hub.ble do Pybricks.'], ['outro_bloco.enviar("garra", 1)', 'Manda um número para o outro hub, com um nome.'], ['await outro_bloco.espera("feito")', 'Espera chegar uma mensagem nova com esse nome.'], ['outro_bloco.valor("cor")', 'O último número que chegou. Começa em 0.'], ['outro_bloco.nova("garra")', 'True se chegou mensagem nova.']]],
   ],
   pyb: [
     ['Começo', [['from pybricks.hubs import PrimeHub\nfrom pybricks.pupdevices import Motor, ColorSensor, UltrasonicSensor\nfrom pybricks.parameters import Port, Direction, Color\nfrom pybricks.robotics import DriveBase\nfrom pybricks.tools import wait\n\nhub = PrimeHub()\nesquerdo = Motor(Port.A, Direction.COUNTERCLOCKWISE)\ndireito = Motor(Port.B)\nrobo = DriveBase(esquerdo, direito, wheel_diameter=56, axle_track=112)', 'O começo do programa. O motor da esquerda fica virado, por isso o COUNTERCLOCKWISE.']]],
@@ -66,7 +66,7 @@ export function sugestoes(kit, bot) {
 const junta = (base, t, p) => { const s = new Set(base.map(x => x.n)), o = [...base]; for (const m of (t || '').matchAll(/\b[A-Za-z_]\w{2,}\b/g)) if (!s.has(m[0]) && m[0] !== p) { s.add(m[0]); o.push({ n: m[0] }); } return o; };
 /** Código da aba cor.h: a leitura de verdade do TCS230, para usar na placa. */
 export const COR_H = `// Leitura do sensor de cor TCS230 (GY-31).
-// No Roboline esta função já funciona sozinha. Na placa de verdade,
+// No simulador esta função já funciona sozinha. Na placa de verdade,
 // ligue S2 no pino 2, S3 no pino 4, S0 no 5V e S1 no GND.
 #pragma once
 enum Cor { PRETO, BRANCO, VERDE, VERMELHO, AZUL, AMARELO };

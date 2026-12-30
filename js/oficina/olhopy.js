@@ -1,4 +1,4 @@
-// O programa do Raspberry no exemplo da câmera. Roda igual no Roboline e num Raspberry de verdade com picamera2, OpenCV e pyserial.
+// O programa do Raspberry no exemplo da câmera. Roda igual no simulador e num Raspberry de verdade com picamera2, OpenCV e pyserial.
 export const OLHO_PY = String.raw`# Olho do robô: o Arduino pergunta e o Raspberry responde.
 import math
 import cv2
