@@ -125,7 +125,20 @@ function excluir({ p_id, p_chave }) {
 }
 
 // ---------- roteador ----------
-const NAO_TEM = nome => ({ erro: `Esta parte (${nome}) precisa de um servidor. Neste clone ela ainda não está disponível.` });
+const NOMES = {
+  desafio_ver: 'Desafio da semana', desafio_escolher: 'Desafio da semana', desafio_filme: 'Desafio da semana',
+  campeoes: 'Desafio da semana', filme: 'Desafio da semana',
+  time_ver: 'Equipe', time_sair: 'Equipe', time_codigo: 'Equipe', time_entrar: 'Equipe', time_espia: 'Equipe',
+  time_tirar: 'Equipe', time_sala: 'Equipe', criar: 'Equipe', entrar: 'Equipe',
+  painel: 'Painel do professor', mandar: 'Painel do professor', estado: 'Sala de teórica',
+  responder: 'Sala de teórica', ver: 'Painel do professor', agir: 'Painel do professor',
+  perfil: 'Painel do professor', denunciar: 'Galeria',
+};
+const NAO_TEM = nome => {
+  const q = NOMES[nome] || 'Esta parte';
+  // o app mostra o texto de 'message' quando o código é P0001
+  return { code: 'P0001', message: `${q} precisa de um servidor e não está disponível neste clone. O resto do app (montar, programar, oficina, teórica, pontuar, galeria) funciona normalmente.` };
+};
 
 async function responde(nome, p) {
   const sess = p.p_sessao || '';
@@ -229,7 +242,7 @@ window.fetch = async function (entrada, init) {
   // o cliente só mostra a mensagem de erro quando a resposta vem 200 com {erro}
   const erro = dados && dados.erro;
   return new Response(JSON.stringify(dados === undefined ? null : dados), {
-    status: erro && dados.code === 'SE001' ? 400 : 200,
+    status: dados && (dados.code === 'SE001' || dados.code === 'P0001') ? 400 : 200,
     headers: { 'content-type': 'application/json' },
   });
 };
