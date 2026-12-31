@@ -2,7 +2,7 @@
 import { PECAS, KITS, CATS, CORES, DIR } from './pecas.js';
 import { no2, nomePt } from './dois.js';
 import { analisa, arruma, portasDe, encaixe, espelha, mesma, batiza, portas, mira, mapa, cabe, forma, assenta, pontas, liga, chave, cubos, camerasDe, LIM, gira as gira3 } from './monta.js';
-import { PRONTOS, RESGATE, NIVEL2, ELETRONICA } from './prontos.js';
+import { PRONTOS, ROBOKIT, RESGATE, NIVEL2, ELETRONICA } from './prontos.js';
 import { PINOS, USA, DEST, LIVRES, CORF, rotulo, fiosDe, ligaTudo, limpaFios, temFios, rede, eDC, nomeF, ehPlaca } from './fios.js';
 import { PONTES } from './pinos.js';
 import { passosDe, casa, fiosDoPasso, vistaDe } from './manual.js';
@@ -244,13 +244,13 @@ export function criaOficina({ h, toast, dialog, shut, muda, planta, programar = 
     const k = o.map(q => q.t + q.c).join('|'); if (k !== rk) { rk = k; rot.replaceChildren(...o.map(q => h(q.f ? 'button' : 'span', { class: q.c, ...(q.f ? { onclick: q.f, tabindex: -1 } : {}) }, q.t))); } o.forEach((q, n) => { const e = rot.children[n]; e.style.transform = `translate(${q.u.toFixed(1)}px,${q.v.toFixed(1)}px) translate(-50%,-50%)`; if (q.f) e.onclick = q.f; });
   }
   // ---- manual de montagem ----
-  const dos = g => g === 'ele' ? ELETRONICA : g === 2 ? NIVEL2 : g ? RESGATE : PRONTOS, T = () => dos(guia?.resg)[kit], mesmoNo = (x, y) => { if (x[0] !== y[0]) return false; if (x[1] === y[1]) return true; if (x[0] === 'uno') return /^GND/.test(x[1]) && /^GND/.test(y[1]); return x[0] === 'proto' && x[1].slice(1) === y[1].slice(1) && (x[1][0] <= 'e') === (y[1][0] <= 'e'); };
+  const dos = g => g === 'ele' ? ELETRONICA : g === 2 ? NIVEL2 : g ? RESGATE : PRONTOS, T = () => rkm ? ROBOKIT : dos(guia?.resg)[kit], mesmoNo = (x, y) => { if (x[0] !== y[0]) return false; if (x[1] === y[1]) return true; if (x[0] === 'uno') return /^GND/.test(x[1]) && /^GND/.test(y[1]); return x[0] === 'proto' && x[1].slice(1) === y[1].slice(1) && (x[1][0] <= 'e') === (y[1][0] <= 'e'); };
   const guiaCabo = q => guia && guia.ps[guia.n]?.tipo === 'cabos' ? T().find(t => mesma(t, q))?.pt : null, guiaFio = (i, p) => { if (!guia || !l[i]) return null; const t = T().find(x => mesma(x, l[i])); return t?.w?.[p] || null; };
   const faltamG = () => { const s = guia?.ps[guia.n]; if (s?.tipo !== 'pecas') return []; const c = casa(l, T()); return s.is.filter(i => c[i] < 0); };
   function feitoG(s) { const c = casa(l, T()); if (s.tipo === 'pecas') return s.is.every(i => c[i] >= 0); if (s.tipo === 'cabos') return s.is.every(i => c[i] >= 0 && l[c[i]].pt === T()[i].pt); return fiosDoPasso(T(), s).every(f => { const q = l[c[f.i]], w = q?.w?.[f.p]; return w && mesmoNo(w, f.para); }); }
   /** Peças do passo, em cima da mesa, do lado de cá do robô. */
   function mesaG() { const c = chaoG() / 8, f = faltamG().filter(i => i !== mao?.g), z0 = Math.max(9, ...l.map(q => forma(q.t, q.r).lim[2][1] + q.p[2])) + 4.5; let x = -f.reduce((s, i) => { const L = forma(T()[i].t, T()[i].r).lim[0]; return s + L[1] - L[0] + 2.4; }, 0) / 2 + 1; return f.map(i => { const q = T()[i], L = forma(q.t, q.r).lim, p = [Math.round(x - L[0][0]), Math.round(c - L[1][0]), Math.round(z0 - L[2][0])]; x += L[0][1] - L[0][0] + 2.4; return { t: q.t, r: q.r, c: q.c, p, g: i }; }); }
-  function comecaG(k, resg = false) { kit = k; guia = { kit: k, resg, ps: passosDe(k, dos(resg)[k]), n: 0, mostra: false, fi: new Set() }; passado = []; futuro = []; el.classList.add('guia'); dock.hidden = true; livro.hidden = false; chk.hidden = true; try { localStorage.setItem(chaveG, k + (resg === 2 ? ':nivel2' : resg ? ':resgate' : '')); } catch { } passoG(true); barra(); painel(); if (modo !== 'fios') P()?.vaos(vaos()); }
+  function comecaG(k, resg = false) { kit = k; guia = { kit: k, resg, ps: passosDe(k, rkm ? ROBOKIT : dos(resg)[k]), n: 0, mostra: false, fi: new Set() }; passado = []; futuro = []; el.classList.add('guia'); dock.hidden = true; livro.hidden = false; chk.hidden = true; try { localStorage.setItem(chaveG, k + (resg === 2 ? ':nivel2' : resg ? ':resgate' : '')); } catch { } passoG(true); barra(); painel(); if (modo !== 'fios') P()?.vaos(vaos()); }
   function sairG() { guia = null; try { localStorage.removeItem(chaveG); } catch { } el.classList.remove('guia'); livro.hidden = true; if (modo === 'fios') saiFios(); dock.hidden = false; largar(); paleta(); mudou(); P()?.vaos(vaos()); }
   /** Vai para o primeiro passo que ainda não está feito. */
   function passoG(quieto) {
@@ -308,7 +308,7 @@ export function criaOficina({ h, toast, dialog, shut, muda, planta, programar = 
   let resg = false; // qual robô pronto mostrar: o de linha, o de resgate (true), o do nível 2 (2) ou os mecanismos ('mec')
   /** O RoboKit entra como mais um kit: mesmo carro Arduino, com o roteiro de 10 passos dele. */
   function fichaRK(fecha) {
-    const c = h('canvas'), R = dos(resg).ard; fotoRobo(c, R, 'ard', { sem: () => planta(c, analisa(R, 'ard').bot) });
+    const c = h('canvas'), R = ROBOKIT; fotoRobo(c, R, 'ard', { sem: () => planta(c, analisa(R, 'ard').bot) });
     const vaiRK = p => { rkm = true; const f = () => { if (guia) { guia = null; el.classList.remove('guia'); livro.hidden = true; } if (modo === 'fios') { modo = 'montar'; el.classList.remove('fios'); painelF.hidden = true; } if (modo === 'teste') saiTeste(); if (modo === 'ladeira') saiLadeira(); if (l.length) grava(); kit = 'ard'; l = p === 'pronto' ? copia(R) : []; sel = cabSel = null; largar(); cat = 'estrutura'; fecha(); passado = []; futuro = []; dock.hidden = false; parado = null; try { localStorage.removeItem(chaveG); } catch { } paleta(); a = analisa(l, kit); muda(a.bot, true); if (P()) P().mostra(dono); if (p !== 'pronto') entraTela(); if (p === 'manual' && tc) comecaG(kit, resg); mudou(); if (P()) P().vaos(vaos()); }; if (!l.length) return f(); dialog(h('div', { class: 'f' }, h('h2', {}, 'Trocar o robô?'), h('p', {}, 'A montagem atual sai da mesa. Para guardar, salve antes em Projetos.'), h('div', { class: 'acts' }, h('button', { onclick: shut }, 'Cancelar'), h('button', { class: 'go', onclick: () => { shut(); f(); } }, 'Trocar')))); };
     return h('article', { class: 'rk' }, c, h('h3', {}, 'RoboKit'), h('p', {}, 'O carro do RoboKit, montado passo a passo: chassi, motores TT, driver, Arduino UNO, ultrassônico e os três sensores de linha embaixo. É o mesmo carro que treina nas pistas.'), h('div', { class: 'row' }, h('button', { class: 'go', onclick: () => vaiRK('manual') }, 'Montar com o manual'), h('button', { onclick: () => vaiRK('pronto') }, 'Robô pronto')));
   }

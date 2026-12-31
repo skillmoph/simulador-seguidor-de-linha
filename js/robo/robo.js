@@ -2,7 +2,7 @@
 // O manual de montagem é o do próprio simulador (oficina/manual.js); o roteiro dos 10 passos
 // segue o do RoboKit, que é o que o André mandou trazer para dentro do projeto.
 import { criaOficina } from '../oficina/oficina.js';
-import { PRONTOS } from '../oficina/prontos.js';
+import { PRONTOS, ROBOKIT } from '../oficina/prontos.js';
 import { planta } from '../lab.js';
 
 const PASSOS = [
@@ -43,7 +43,7 @@ export function initRobo({ h, $, ls, toast, dialog, shut, usaRobo }) {
     const ok = !b.falta;
     usar.disabled = !ok;
     usar.textContent = ok ? 'Usar este robô no treino' : 'Termine a montagem para treinar';
-    const n = b.pecas?.length || 0, total = PRONTOS.ard.length;
+    const n = b.pecas?.length || 0, total = ROBOKIT.length;
     const passo = ok ? 10 : Math.min(9, Math.floor((n / total) * 10));
     passoAtual.textContent = ok ? 'Robô montado · 10 de 10' : `Passo ${passo + 1} de 10 · ${n} de ${total} peças`;
     [...trilho.children].forEach((li, i) => { li.classList.toggle('on', i === passo); li.classList.toggle('feito', i < passo || ok); });

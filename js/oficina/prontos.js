@@ -20,6 +20,9 @@ export const PRONTOS = {
     ...[[-3, 'c1', 'esquerda', 'A0'], [0, 'c2', 'centro', 'A1'], [3, 'c3', 'direita', 'A2']].flatMap(([z, i, n, p]) => [q('e2', [9, 3, z]), q('tcs', [9, 1, z], 0, cor(i, n, p))]), q('hc', [11, 6, 0], 0, cor('d1', 'frente', '7 e 8')),
   ]),
 };
+// O carro do RoboKit: o Arduino do simulador com o cabeçote no servo (o ultrassônico olha em volta),
+// que é o que o André pediu. Mesmo hardware que treina nas pistas: os três sensores de linha embaixo.
+export const ROBOKIT = ligaTudo([...PRONTOS.ard, q('sv', [6, 3, 5], 0, { pt: '10' })]);
 // O robô de resgate de cada kit: o mesmo de cima, com dois sensores de cor e uma garra que desce sobre a vítima. Ele começa com a garra levantada.
 const P1 = 17, P2 = 16, mexe = (l, f) => l.flatMap(o => { const n = f(o); return n == null ? [o] : [].concat(n); }), gaiola = (x, h, d, e) => [q('c22', [x, h, d], 22, { c: 7 }), q('c22', [x, h, e], 20, { c: 7 })]; // P1: em pé, com os furos para o lado. P2: em pé, com os furos para a frente
 export const RESGATE = {
