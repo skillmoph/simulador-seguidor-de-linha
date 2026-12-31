@@ -28,10 +28,8 @@ export function initRobo({ h, $, ls, toast, dialog, shut, usaRobo }) {
   const pintaTrilho = () => trilho.replaceChildren(...PASSOS.map((p, i) => h('li', { class: 'rb-passo', 'data-i': i }, h('span', { class: 'rb-n' }, String(i + 1).padStart(2, '0')), h('div', {}, h('b', {}, p.t), h('p', {}, p.d)))));
   pintaTrilho();
   const cena = h('div', { class: 'rb-cena' });
-  root.append(
-    h('header', { class: 'rb-h' }, h('h1', {}, 'Montar robô')),
-    h('div', { class: 'rb-grade' }, cena),
-  );
+  // Sem cabeçalho próprio: a página é a própria galeria de kits ("Com qual kit você vai montar?").
+  root.append(h('div', { class: 'rb-grade' }, cena));
 
   function marca(b) {
     if (!b) return;
