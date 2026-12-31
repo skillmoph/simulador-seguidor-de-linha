@@ -18,7 +18,7 @@ const PASSOS = [
   ['Dirigir', 'Leve o robô para a pista e treine.'],
 ];
 
-export function initRobo({ h, $, ls, toast, dialog, shut }) {
+export function initRobo({ h, $, ls, toast, dialog, shut, usaRobo }) {
   const root = $('#v-robo');
   let ofi = null, robô = null, montado = false;
 
@@ -27,8 +27,7 @@ export function initRobo({ h, $, ls, toast, dialog, shut }) {
   const cena = h('div', { class: 'rb-cena' });
   const usar = h('button', { class: 'go', disabled: true, onclick: () => {
     if (!robô) return;
-    const st = ls.get('lab') || {};
-    st.bot = robô; st.tk = st.tk || 'atual'; ls.set('lab', st);
+    usaRobo?.(robô);
     toast('Robô montado salvo. Ele já está no treino.');
     location.hash = 'programar';
   } }, 'Usar este robô no treino');
@@ -44,8 +43,10 @@ export function initRobo({ h, $, ls, toast, dialog, shut }) {
     const ok = !b.falta;
     usar.disabled = !ok;
     usar.textContent = ok ? 'Usar este robô no treino' : 'Termine a montagem para treinar';
-    const n = b.pecas?.length || 0;
-    passoAtual.textContent = ok ? 'Robô montado' : `${n} ${n === 1 ? 'peça' : 'peças'} no lugar`;
+    const n = b.pecas?.length || 0, total = PRONTOS.ard.length;
+    const passo = ok ? 10 : Math.min(9, Math.floor((n / total) * 10));
+    passoAtual.textContent = ok ? 'Robô montado · 10 de 10' : `Passo ${passo + 1} de 10 · ${n} de ${total} peças`;
+    [...trilho.children].forEach((li, i) => { li.classList.toggle('on', i === passo); li.classList.toggle('feito', i < passo || ok); });
   }
 
   function abre() {

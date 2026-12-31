@@ -327,7 +327,7 @@ const passos = depois('passos', './passos.js', m => m.initPassos({ h, $, ls, toa
 const casa = initCasa({ h, $, toast, dialog, shut, exemplo: JSON.stringify(eleva(clone(SAMPLE))) });
 ficha = criaFicha({ h, $, ls, toast, dialog, shut, DB, usado: (k, s) => mexido(s), chegou() { if (group === 'meus' && !$('#v-montar').hidden) palette(); } }); addEventListener('apagou', e => ficha.apagou(...e.detail));
 const lab = initLab({ h, $, ls, toast, dialog, shut, clock, publish, conta, casa, ficha, current: () => ({ track, tr }), etapa: () => etapa });
-let robo = null, prRobo = null; const pegaRobo = () => prRobo ||= import('./robo/robo.js').then(m => robo = m.initRobo({ h, $, ls, toast, dialog, shut })).catch(e => { prRobo = null; throw e; });
+let robo = null, prRobo = null; const pegaRobo = () => prRobo ||= import('./robo/robo.js').then(m => robo = m.initRobo({ h, $, ls, toast, dialog, shut, usaRobo: b => lab.poe('robo', b) })).catch(e => { prRobo = null; throw e; });
 const desafio = initDesafio({ h, $, ls, toast, dialog, shut, clock, DB, conta, ficha }), teorica = initTeorica({ h, $, ls, toast, dialog, shut, DB });
 let equipe = null, prEq = null; const pegaEq = () => prEq ||= import('./equipe/equipe.js').then(m => equipe = m.initEquipe({ h, $, ls, toast, dialog, shut, clock, publish, etapa: () => etapa, DB, montar: montarEq, pessoal: lab, desafio, conta, ficha })).catch(e => { prEq = null; throw e; });
 let telaU = '';
