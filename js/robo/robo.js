@@ -29,8 +29,8 @@ export function initRobo({ h, $, ls, toast, dialog, shut, usaRobo }) {
   pintaTrilho();
   const cena = h('div', { class: 'rb-cena' });
   root.append(
-    h('header', { class: 'rb-h' }, h('div', {}, h('h1', {}, 'Montar robô'), h('p', {}, 'Monte o carro seguidor de linha peça por peça, em 3D. O robô que você montar aqui é o mesmo que treina nas pistas.'))),
-    h('div', { class: 'rb-grade' }, h('aside', { class: 'rb-lado', 'aria-label': 'Passos da montagem' }, passoAtual, trilho), cena),
+    h('header', { class: 'rb-h' }, h('h1', {}, 'Montar robô')),
+    h('div', { class: 'rb-grade' }, cena),
   );
 
   function marca(b) {
