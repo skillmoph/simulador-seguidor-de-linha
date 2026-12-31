@@ -2,28 +2,23 @@
 // O manual de montagem é o do próprio simulador (oficina/manual.js); o roteiro dos 10 passos
 // segue o do RoboKit, que é o que o André mandou trazer para dentro do projeto.
 import { criaOficina } from '../oficina/oficina.js';
-import { PRONTOS, ROBOKIT } from '../oficina/prontos.js';
+import { ROBOKIT } from '../oficina/prontos.js';
+import { passosDe } from '../oficina/manual.js';
+import { PECAS } from '../oficina/pecas.js';
 import { planta } from '../lab.js';
 
-const PASSOS = [
-  ['Peças', 'Confira tudo o que vem no kit antes de começar: chassi, motores, driver, placa, sensores e bateria.'],
-  ['Motores e rodas', 'Prenda os dois motores TT no chassi e encaixe as rodas.'],
-  ['Pilhas e chassi', 'Monte a base e o suporte de energia.'],
-  ['Driver dos motores', 'O driver recebe a força da bateria e as ordens da placa.'],
-  ['Controlador', 'A placa Arduino UNO vai em cima, com a protoboard para as ligações.'],
-  ['Sensores', 'Os sensores de linha vão embaixo, olhando o chão; o ultrassônico vai na frente.'],
-  ['Energia', 'Ligue a chave, o LED e o buzzer no circuito de alimentação.'],
-  ['Fiação', 'Cada sensor e cada motor ligado no pino certo da placa.'],
-  ['Código', 'O programa do seguidor de linha, pronto para rodar.'],
-  ['Dirigir', 'Leve o robô para a pista e treine.'],
-];
+// O roteiro do trilho é o próprio manual do simulador: cada passo com o nome da peça que entra
+// (ou o título do passo de fiação). Assim o trilho e a bancada falam a mesma língua.
+const PASSOS = passosDe('ard', ROBOKIT).map(s => s.tipo === 'fios'
+  ? { t: s.tit || 'Ligar os fios', d: s.dica || 'Cada fio no pino certo.', fim: Math.max(...s.is) + 1 }
+  : { t: s.is.map(i => PECAS[ROBOKIT[i].t].n).filter((v, i, a) => a.indexOf(v) === i).join(' + '), d: 'Pegue a peça na mesa e encaixe no lugar dela.', fim: Math.max(...s.is) + 1 });
 
 export function initRobo({ h, $, ls, toast, dialog, shut, usaRobo }) {
   const root = $('#v-robo');
   let ofi = null, robô = null, montado = false;
 
-  const passoAtual = h('b', { class: 'rb-atual' }, 'Passo 1 de 10');
-  const trilho = h('ol', { class: 'rb-passos' }, PASSOS.map(([t, d], i) => h('li', { class: 'rb-passo', 'data-i': i }, h('span', { class: 'rb-n' }, String(i + 1).padStart(2, '0')), h('div', {}, h('b', {}, t), h('p', {}, d)))));
+  const passoAtual = h('b', { class: 'rb-atual' }, `Passo 1 de ${PASSOS.length}`);
+  const trilho = h('ol', { class: 'rb-passos' }, PASSOS.map((p, i) => h('li', { class: 'rb-passo', 'data-i': i }, h('span', { class: 'rb-n' }, String(i + 1).padStart(2, '0')), h('div', {}, h('b', {}, p.t), h('p', {}, p.d)))));
   const cena = h('div', { class: 'rb-cena' });
   const usar = h('button', { class: 'go', disabled: true, onclick: () => {
     if (!robô) return;
@@ -43,12 +38,10 @@ export function initRobo({ h, $, ls, toast, dialog, shut, usaRobo }) {
     const ok = !b.falta;
     usar.disabled = !ok;
     usar.textContent = ok ? 'Usar este robô no treino' : 'Termine a montagem para treinar';
-    const pecas = b.pecas || [], n = pecas.length, total = ROBOKIT.length;
-    const tem = (...ts) => pecas.some(q => ts.includes(q.t));
-    const conta = t => pecas.filter(q => q.t === t).length;
-    const feito = [n > 0, tem('tt') && tem('r65') && tem('boba'), tem('pilha'), tem('l298', 'tb', 'drv', 'mx'), tem('uno'), conta('tcs') >= 3 && tem('hc') && tem('sv'), n >= total, ok, ok, ok];
-    const passo = ok ? 9 : Math.max(0, feito.findIndex(f => !f) < 0 ? 9 : feito.findIndex(f => !f));
-    passoAtual.textContent = ok ? 'Robô montado · 10 de 10' : `Etapa ${passo + 1} de 10 · ${n} de ${total} peças no lugar`;
+    const pecas = b.pecas || [], n = pecas.length;
+    const feito = PASSOS.map(p => n >= p.fim);
+    const passo = ok ? PASSOS.length - 1 : Math.max(0, feito.findIndex(f => !f) < 0 ? PASSOS.length - 1 : feito.findIndex(f => !f));
+    passoAtual.textContent = ok ? `Robô montado · ${PASSOS.length} de ${PASSOS.length}` : `Passo ${passo + 1} de ${PASSOS.length} · ${n} de ${ROBOKIT.length} peças`;
     [...trilho.children].forEach((li, i) => { li.classList.toggle('on', i === passo); li.classList.toggle('feito', !!feito[i] && i !== passo); });
   }
 
