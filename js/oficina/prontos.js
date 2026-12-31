@@ -24,7 +24,7 @@ export const PRONTOS = {
 // (inferior, do meio e superior, presas por espaçadores) e os três sensores de linha embaixo,
 // que é o que faz ele treinar nas pistas.
 export const ROBOKIT = ligaTudo([
-  ...PRONTOS.ard.map(o => o.t === 'ch' ? { ...o, t: 'rkd1', c: 5 } : o.t === 'r65' ? { ...o, c: 0 } : o),
+  ...PRONTOS.ard.map(o => o.t === 'ch' ? { ...o, t: 'rkd1', c: 5 } : o.t === 'r65' ? { ...o, c: 0 } : o.t === 'pilha' ? { ...o, c: 1 } : o),
   ...[[-7, 6, -4], [7, 6, -4], [-7, 6, 4], [7, 6, 4]].map(p => q('e4', p)), q('rkd2', [1, 10, 0], 0, { c: 5 }),
   ...[[-6, 11, -4], [6, 11, -4], [-6, 11, 4], [6, 11, 4]].map(p => q('e4', p)), q('rkd3', [1, 15, 0], 0, { c: 5 }),
 ]);
