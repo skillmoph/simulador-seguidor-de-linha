@@ -17,3 +17,5 @@
 .rb-passo.on .rb-n{color:var(--orange,#ff5b14)}
 .rb-passo.feito .rb-n{color:#3ecf8e}
 .rb-passo.feito b{opacity:.75}
+.rb-outro{background:transparent;border:1px solid var(--line,#23262b);color:inherit;border-radius:12px;padding:10px 16px;font:inherit;font-weight:600}
+.rb-outro:hover{border-color:var(--orange,#ff5b14);color:var(--orange,#ff5b14)}

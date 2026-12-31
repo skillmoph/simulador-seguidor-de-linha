@@ -20,6 +20,7 @@ export function initRobo({ h, $, ls, toast, dialog, shut, usaRobo }) {
   const passoAtual = h('b', { class: 'rb-atual' }, `Passo 1 de ${PASSOS.length}`);
   const trilho = h('ol', { class: 'rb-passos' }, PASSOS.map((p, i) => h('li', { class: 'rb-passo', 'data-i': i }, h('span', { class: 'rb-n' }, String(i + 1).padStart(2, '0')), h('div', {}, h('b', {}, p.t), h('p', {}, p.d)))));
   const cena = h('div', { class: 'rb-cena' });
+  const outro = h('button', { class: 'rb-outro', onclick: () => { if (!ofi) return; ofi.escolhe(); } }, 'Montar outro robô');
   const usar = h('button', { class: 'go', disabled: true, onclick: () => {
     if (!robô) return;
     usaRobo?.(robô);
@@ -28,7 +29,7 @@ export function initRobo({ h, $, ls, toast, dialog, shut, usaRobo }) {
   } }, 'Usar este robô no treino');
 
   root.append(
-    h('header', { class: 'rb-h' }, h('div', {}, h('h1', {}, 'Montar robô'), h('p', {}, 'Monte o carro seguidor de linha peça por peça, em 3D. O robô que você montar aqui é o mesmo que treina nas pistas.')), h('div', { class: 'rb-acoes' }, usar)),
+    h('header', { class: 'rb-h' }, h('div', {}, h('h1', {}, 'Montar robô'), h('p', {}, 'Monte o carro seguidor de linha peça por peça, em 3D. O robô que você montar aqui é o mesmo que treina nas pistas.')), h('div', { class: 'rb-acoes' }, outro, usar)),
     h('div', { class: 'rb-grade' }, h('aside', { class: 'rb-lado', 'aria-label': 'Passos da montagem' }, passoAtual, trilho), cena),
   );
 
@@ -46,19 +47,23 @@ export function initRobo({ h, $, ls, toast, dialog, shut, usaRobo }) {
   }
 
   function abre() {
-    if (ofi) return Promise.resolve();
+    const nova = !ofi;
+    if (nova) {
     try { localStorage.setItem('obr.guia.robo', 'ard'); } catch { }
     ofi = criaOficina({ h, toast, dialog, shut, planta, chaveG: 'obr.guia.robo',
       programar: () => { location.hash = 'programar'; },
       muda: b => marca(b),
     });
     cena.append(ofi.el);
+    }
     const salvo = (ls.get('lab') || {}).bot;
     const pronto = salvo?.kit === 'ard' && salvo?.pecas?.length;
     return ofi.abre(pronto ? { kit: 'ard', pecas: salvo.pecas } : { kit: 'ard', pecas: [] }, !pronto).then(() => {
       marca(ofi.analise?.bot);
-      const semKit = () => [...cena.querySelectorAll('button')].filter(b => /Trocar de kit/i.test(b.textContent || '')).forEach(b => { b.hidden = true; });
-      semKit(); new MutationObserver(semKit).observe(cena, { childList: true, subtree: true });
+      // O robô salvo abre na vitrine. A escolha dos kits tem que estar sempre a um toque:
+      // o botão de trocar de kit vira "Montar outro robô" e fica em destaque (não apaga o salvo).
+      const outros = () => [...cena.querySelectorAll('button')].filter(b => /Trocar de kit|Montar outro robô/i.test(b.textContent || '')).forEach(b => { if (b.textContent !== 'Montar outro robô') b.textContent = 'Montar outro robô'; b.hidden = false; b.classList.add('go'); });
+      outros(); new MutationObserver(outros).observe(cena, { childList: true, subtree: true, characterData: true });
     });
   }
 
