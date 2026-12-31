@@ -43,10 +43,13 @@ export function initRobo({ h, $, ls, toast, dialog, shut, usaRobo }) {
     const ok = !b.falta;
     usar.disabled = !ok;
     usar.textContent = ok ? 'Usar este robô no treino' : 'Termine a montagem para treinar';
-    const n = b.pecas?.length || 0, total = ROBOKIT.length;
-    const passo = ok ? 10 : Math.min(9, Math.floor((n / total) * 10));
-    passoAtual.textContent = ok ? 'Robô montado · 10 de 10' : `Passo ${passo + 1} de 10 · ${n} de ${total} peças`;
-    [...trilho.children].forEach((li, i) => { li.classList.toggle('on', i === passo); li.classList.toggle('feito', i < passo || ok); });
+    const pecas = b.pecas || [], n = pecas.length, total = ROBOKIT.length;
+    const tem = (...ts) => pecas.some(q => ts.includes(q.t));
+    const conta = t => pecas.filter(q => q.t === t).length;
+    const feito = [n > 0, tem('tt') && tem('r65') && tem('boba'), tem('pilha'), tem('l298', 'tb', 'drv', 'mx'), tem('uno'), conta('tcs') >= 3 && tem('hc') && tem('sv'), n >= total, ok, ok, ok];
+    const passo = ok ? 9 : Math.max(0, feito.findIndex(f => !f) < 0 ? 9 : feito.findIndex(f => !f));
+    passoAtual.textContent = ok ? 'Robô montado · 10 de 10' : `Etapa ${passo + 1} de 10 · ${n} de ${total} peças no lugar`;
+    [...trilho.children].forEach((li, i) => { li.classList.toggle('on', i === passo); li.classList.toggle('feito', !!feito[i] && i !== passo); });
   }
 
   function abre() {
