@@ -10,11 +10,11 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23ff5b14'/><path d='M23 11V38Q23 47 32 47H51' fill='none' stroke='%23111315' stroke-width='10.5'/></svg>">
 <link rel="apple-touch-icon" href="icone.png">
 <link rel="preload" href="fonts/onest-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/robo.css">
 <link rel="stylesheet" href="css/oficina.css"><link rel="stylesheet" href="css/sala.css"><link rel="stylesheet" href="css/equipe.css"><link rel="stylesheet" href="css/criar.css"><link rel="stylesheet" href="css/conta.css"></head><body>
 <a class="pula" href="#conteudo">Ir para o conteúdo</a>
 <header class="top"><div class="marca"><a class="brand" href="#montar" aria-label="Início"><span>Simulador</span></a></div><button class="menub" id="menub" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav" aria-label="Principal"><a href="#montar">Montar pista</a><a href="#programar">Programar</a><a href="#teorica">Teórica</a><a href="#desafio">Treino livre</a><a href="#pontuar">Pontuar</a><a href="#galeria">Galeria</a><a href="#regras">Regras</a><a class="nv" href="#passos">Primeiros passos</a></nav></header>
+<nav id="nav" aria-label="Principal"><a href="#montar">Montar pista</a><a href="#robo">Montar robô</a><a href="#programar">Programar</a><a href="#teorica">Teórica</a><a href="#desafio">Treino livre</a><a href="#pontuar">Pontuar</a><a href="#galeria">Galeria</a><a href="#regras">Regras</a><a class="nv" href="#passos">Primeiros passos</a></nav></header>
 <main id="conteudo">
 <section id="v-montar" class="view build">
   <h1 class="so">Montar a pista</h1>
@@ -37,6 +37,7 @@
     <div class="tools" id="tools"><button data-a="select" aria-pressed="false">Selecionar</button><button data-a="erase" aria-pressed="false">Apagar</button><button data-a="undo">Desfazer</button><button data-a="redo">Refazer</button><button data-a="cima" aria-pressed="false">Ver de cima</button></div></div>
     <div class="tiles" id="tiles"></div></section>
 </section>
+<section id="v-robo" class="view robo" hidden></section>
 <section id="v-programar" class="view lab" hidden></section>
 <section id="v-passos" class="view" hidden></section>
 <section id="v-painel" class="view" hidden></section>
